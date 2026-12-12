@@ -1611,12 +1611,14 @@ render();['receiveDate','bulkReceiveDate','txnDate','expenseDate'].forEach(id=>{
 let u=localStorage.getItem('fj_url')||'https://nqfnpbtubfnijsqdijgm.supabase.co',k=localStorage.getItem('fj_key')||'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5xZm5wYnR1YmZuaWpzcWRpamdtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1ODkxODYsImV4cCI6MjEwODE2NTE4Nn0.Fzk5Aa86s126p3C3M50KpvW2Chvp6DaApF4Sha7EGvI';
 $('supUrl').value=u;$('supKey').value=k;$('loginUrl').value=u;$('loginKey').value=k;
 try{if(u&&k)setupClient();}catch(e){loginError('Cloud connection needs attention: '+e.message)}
-showLogin();
+// Hide both screens while we check for a saved session, so the login screen does not flash.
+$('loginScreen').classList.add('hidden');$('shell').classList.add('hidden');
+if(!client)showLogin();
 // Stay signed in: if this device still holds a valid session, open the workspace directly.
 // Signing out (Sign out button) removes the session, so the login screen returns.
-if(client){(async()=>{try{
+if(client){setTimeout(()=>{if($('shell').classList.contains('hidden')&&$('loginScreen').classList.contains('hidden'))showLogin()},8000);(async()=>{try{
  const g=await client.auth.getSession();const ss=g&&g.data&&g.data.session;
- if(!ss||!ss.user)return;
+ if(!ss||!ss.user){showLogin();return}
  user=ss.user;mode='cloud';
  await loadCloud();await loadAccess();showWorkspace();
  status('Signed in as '+(ACCESS&&!ACCESS.isAdmin&&ACCESS.name?ACCESS.name:(user.email||'user')));
