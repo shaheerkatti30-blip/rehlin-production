@@ -479,7 +479,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:1
 </div>
 </div>
 </section>
-<section class="page hidden" id="page-draftarticles"><div class="card"><h2>Draft Articles</h2><p class="muted">Every product code created from Receive Stock. Everything here can be corrected. Nothing is sent to Shopify yet.</p><div id="daList"></div><div class="notice" id="daMsg"></div></div><div class="card"><h2>Series check</h2><p class="muted">Looks at Shopify (read only) and Rehlin to show the highest number in each series and the next code.</p><button class="btn" id="daCheck" type="button">Check all series</button><div id="daSeries" style="margin-top:10px"></div></div><div class="card"><h2>Shopify permissions</h2><p class="muted">Read-only check of what the Rehlin app is currently allowed to do in Shopify. Nothing is changed.</p><button class="btn" id="daScopes" type="button">Check permissions</button><div id="daScopeOut" style="margin-top:10px"></div></div></section>
+<section class="page hidden" id="page-draftarticles"><div class="card"><h2>Draft Articles</h2><p class="muted">Every product code created from Receive Stock, with its Shopify draft status. Everything here can be corrected.</p><div id="daList"></div><div class="notice" id="daMsg"></div></div><div class="card"><h2>Series check</h2><p class="muted">Looks at Shopify (read only) and Rehlin to show the highest number in each series and the next code.</p><button class="btn" id="daCheck" type="button">Check all series</button><div id="daSeries" style="margin-top:10px"></div></div><div class="card"><h2>Shopify sync</h2><p class="muted">Where stock goes in Shopify, and the master switch. Stock is only sent while the switch is ON. Drafts are never published by Rehlin.</p><div class="field"><label>Shopify stock location</label><select id="daLoc"><option value="">Tap "Load locations"</option></select></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button class="btn secondary small" id="daLocLoad" type="button">Load locations</button><button class="btn small" id="daLocSave" type="button">Save location</button></div><p>Stock sync is <b id="daSyncState">...</b></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button class="btn small" id="daSyncOn" type="button">Turn ON</button><button class="btn secondary small" id="daSyncOff" type="button">Turn OFF</button><button class="btn secondary small" id="daPushNow" type="button">Send waiting stock now</button></div><div id="daQueue" class="muted"></div><div class="notice" id="daSyncMsg"></div></div><div class="card"><h2>Shopify permissions</h2><p class="muted">Read-only check of what the Rehlin app is currently allowed to do in Shopify. Nothing is changed.</p><button class="btn" id="daScopes" type="button">Check permissions</button><div id="daScopeOut" style="margin-top:10px"></div></div></section>
 <section class="page hidden" id="page-settings"><div class="card"><h2>Cloud settings</h2><p class="muted">Uses your existing Supabase project and the existing fabric_jobwork_data table. Do not enter a secret/service-role key.</p><div class="grid"><div class="field full"><label>Supabase Project URL</label><input id="supUrl" placeholder="https://your-project.supabase.co"/></div><div class="field full"><label>Supabase publishable/anon key</label><input autocomplete="off" id="supKey" placeholder="Public key"/></div><div class="field"><label>Account email</label><input autocomplete="username" id="authEmail" type="email"/></div><div class="field"><label>Password</label><input autocomplete="current-password" id="authPassword" type="password"/></div></div><div class="actions"><button class="btn" id="saveConfig" type="button">Save cloud settings</button><button class="btn secondary" id="signIn" type="button">Sign in</button><button class="btn secondary" id="signOut" type="button">Sign out</button></div><div class="notice" id="authMsg"></div></div><div class="card"><h2>Account security</h2><p class="muted">Change the password for the currently signed-in Supabase account. This does not change or delete your business data.</p><button class="btn secondary" id="openPasswordChange" type="button">Change account password</button></div><div class="card" id="staffManagementCard">
 <h2>Staff Management</h2>
 <p class="muted">Create staff accounts and assign permissions individually for each app page. Staff access requires the REHLIN staff database migration and the rehlin-staff-admin Edge Function to be deployed first.</p>
@@ -1992,7 +1992,8 @@ window.wrAfterQc=async function(){
     const r=await qcPostAll();
     const t=qcSkipText();
     try{await loadAll()}catch(_){}
-    return 'Rehlin stock: '+r.posted+' received size line(s) added, '+r.applied+' QC result(s) applied'+(r.skipped?'. Waiting: '+t:'')+'.';
+    let pm='';try{if(typeof window.daPush==='function')pm=(await window.daPush())||''}catch(pe){pm='Shopify: could not send stock now ('+nice(pe)+'). It stays queued.'}
+    return 'Rehlin stock: '+r.posted+' received size line(s) added, '+r.applied+' QC result(s) applied'+(r.skipped?'. Waiting: '+t:'')+'.'+(pm?' '+pm:'');
   }catch(e){return 'Rehlin stock: could not post right now ('+nice(e)+'). Open Opening WIP & Receiving > Receive and tap Post pending to Rehlin.'}
 };
 $('wrQcStart').addEventListener('click',async()=>{
@@ -2209,6 +2210,11 @@ const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','
 function nice(e){return String((e&&(e.message||e.error_description||e.details))||e||'Something went wrong')}
 function typeByLabel(l){l=String(l||'').trim().toLowerCase();return types().find(t=>t.label.toLowerCase()===l)||null}
 function typeByPrefix(p){return types().find(t=>t.prefix===p)||null}
+async function shopifyCall(action,extra){
+  const r=await client.functions.invoke('shopify-inventory',{body:Object.assign({action:action,workspace_id:W()},extra||{})});
+  if(r.error){let m=nice(r.error);try{const b=await r.error.context.json();if(b&&b.error)m=b.error}catch(_){}throw new Error(m)}
+  const d=r.data;if(!d||d.success!==true)throw new Error((d&&d.error)||'Shopify call failed');return d;
+}
 function ready(){return !!(typeof client!=='undefined'&&client&&typeof user!=='undefined'&&user&&typeof mode!=='undefined'&&mode==='cloud'&&W())}
 async function shopifyMax(prefix){
   try{
@@ -2220,7 +2226,7 @@ async function shopifyMax(prefix){
 }
 async function propose(prefix){
   const sh=await shopifyMax(prefix);
-  const r=await client.rpc('rehlin_next_article_code',{p_workspace:W(),p_prefix:prefix,p_shopify_max:sh.ok?sh.max:0,p_width:3});
+  const r=await client.rpc('rehlin_next_article_code',{p_workspace:W(),p_prefix:prefix,p_shopify_max:sh.ok?sh.max:0,p_width:1});
   if(r.error)throw r.error;
   return {next:r.data,shopify:sh};
 }
@@ -2251,10 +2257,26 @@ window.wrCreateProduct=async function(jobId){
    '<div class="field"><label>Article type *</label><select class="wnp-type"><option value="">Select type</option>'+types().map(t=>'<option value="'+E(t.label)+'"'+(t0&&t0.label===t.label?' selected':'')+'>'+E(t.label)+' ('+E(t.prefix)+')</option>').join('')+'</select></div>'+
    '<div class="field"><label>Product code * (you can type your own)</label><input class="wnp-code" placeholder="e.g. STP-100A" autocapitalize="characters"></div>'+
    '<div class="field"><label>Product name</label><input class="wnp-name" value="'+E(job.articleName||'')+'"></div>'+
-   '<div class="notice wnp-info"></div>'+
+   '<div class="notice wnp-info"></div><div class="notice wnp-preview"></div>'+
    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn small wnp-ok">Approve &amp; create product</button><button type="button" class="btn secondary small wnp-cancel">Cancel</button></div><div class="notice wnp-msg"></div>';
   const q=s=>box.querySelector(s);
-  const state={suggested:'',prefix:'',number:null};
+  const state={suggested:'',prefix:'',number:null,plan:null,planBad:false};
+  async function preview(){
+    const pv=q('.wnp-preview');state.plan=null;state.planBad=false;q('.wnp-ok').disabled=false;
+    const code=q('.wnp-code').value.trim(),name=q('.wnp-name').value.trim();
+    if(!code){pv.innerHTML='';return}
+    pv.textContent='Checking Shopify (read only)...';
+    try{
+      const d=await shopifyCall('product_preview',{code:code,name:name});
+      const pl=d.plan;state.plan=pl;
+      let h='<b>Shopify draft preview</b><br>Title: '+E(pl.title)+'<br>Status: DRAFT (never published by Rehlin)<br>Sizes: '+pl.variants.map(v=>E(v.sku)).join(', ')+'<br>Price: '+E(pl.price)+' (your Shopify person sets it), no pictures<br>Stock: 0 at creation; pieces are sent when you save receiving'+(pl.syncEnabled?'':' (stock sync is currently OFF)')+'.';
+      if(pl.conflicts&&pl.conflicts.length){h+='<br><b style="color:#8a2020">Shopify already has '+E(pl.conflicts.slice(0,3).join(', '))+'. Choose another code.</b>';state.planBad=true;q('.wnp-ok').disabled=true}
+      else if(!pl.locationConfigured){h+='<br><b style="color:#8a2020">No Shopify location chosen yet (Draft Articles &gt; Shopify sync). The product will be created in Rehlin only for now.</b>'}
+      pv.innerHTML=h;
+    }catch(e){pv.innerHTML='Could not check Shopify ('+E(nice(e))+'). The product will be created in Rehlin only; you can create the Shopify draft later from Draft Articles.'}
+  }
+  q('.wnp-code').addEventListener('change',preview);
+  q('.wnp-name').addEventListener('change',preview);
   async function load(){
     const tp=typeByLabel(q('.wnp-type').value);
     q('.wnp-msg').textContent='';
@@ -2265,6 +2287,7 @@ window.wrCreateProduct=async function(jobId){
       state.suggested=p.next.suggested;state.prefix=tp.prefix;state.number=p.next.number;
       q('.wnp-code').value=p.next.suggested;
       q('.wnp-info').innerHTML=info(p)+' Suggested: <b>'+E(p.next.suggested)+'</b>';
+      await preview();
     }catch(e){q('.wnp-info').textContent='Could not suggest a code ('+nice(e)+'). Type a code yourself.'}
   }
   q('.wnp-type').addEventListener('change',load);
@@ -2275,7 +2298,8 @@ window.wrCreateProduct=async function(jobId){
     const tp=typeByLabel(q('.wnp-type').value);
     if(!tp)return q('.wnp-msg').textContent='Choose the article type first.';
     if(!code)return q('.wnp-msg').textContent='Enter the product code.';
-    if(!confirm('Create product '+code+' - '+(name||code)+' in Rehlin?\n\nThis does not change anything in Shopify.'))return;
+    const shopOk=!!(state.plan&&!state.planBad&&state.plan.locationConfigured);
+    if(!confirm('Create product '+code+' - '+(name||code)+' in Rehlin'+(shopOk?' AND as a DRAFT in Shopify ('+state.plan.variants.map(v=>v.sku).join(', ')+')?\n\nThe Shopify product stays a draft until your Shopify person activates it.':'?\n\nNothing is created in Shopify for now.')))return;
     ok.disabled=true;
     try{
       const pc=parseCode(code,tp.prefix);
@@ -2285,8 +2309,13 @@ window.wrCreateProduct=async function(jobId){
       const jb=(data.jobs||[]).find(j=>j.id===jobId);
       if(jb&&!jb.articleCode){jb.articleCode=r.data.code;if(name)jb.articleName=name;if(!typeByLabel(jb.dressType))jb.dressType=tp.label}
       await save();
+      let shopMsg='';
+      if(shopOk){
+        try{const sd=await shopifyCall('product_create',{code:r.data.code,name:name});shopMsg=sd.linked?' Shopify draft created.':' Shopify draft created, but linking failed ('+(sd.linkError||'')+'). Tell the owner.'}
+        catch(se){shopMsg=' Created in Rehlin only. Shopify draft NOT created: '+nice(se)+' You can retry from Draft Articles.'}
+      }else shopMsg=' (Rehlin only for now.)';
       if(typeof render==='function')render();
-      if(typeof status==='function')status('Product '+r.data.code+' created in Rehlin.');
+      if(typeof status==='function')status('Product '+r.data.code+' created in Rehlin.'+shopMsg);
       if(window.daOpen&&!$('page-draftarticles').classList.contains('hidden'))window.daOpen();
     }catch(e){q('.wnp-msg').textContent=nice(e);q('.wnp-msg').className='notice wnp-msg error';ok.disabled=false}
   });
@@ -2302,7 +2331,7 @@ document.addEventListener('click',e=>{
 let rows=[];
 function listHtml(){
   if(!rows.length)return '<p class="muted">No products created yet.</p>';
-  return rows.map(r=>'<div class="da-item" data-id="'+E(r.id)+'"><div class="da-top"><div><b>'+E(r.code)+'</b> - '+E(r.product_name)+'<small>'+E(r.article_type||'')+(r.vendor_name?' - '+E(r.vendor_name):'')+(r.job_no?' - '+E(r.job_no):'')+'</small><small>'+E(r.temp_name?'Temporary name: '+r.temp_name+' - ':'')+new Date(r.created_at).toLocaleDateString()+(r.is_custom?' - custom code':'')+'</small>'+(r.notes?'<small>Note: '+E(r.notes)+'</small>':'')+'</div><div style="text-align:right"><span class="pill">'+(r.status==='shopify_draft_created'?'In Shopify':'Rehlin only')+'</span><br><button type="button" class="btn secondary small da-edit-btn" data-id="'+E(r.id)+'" style="margin-top:6px">Edit</button></div></div><div class="da-edit hidden"></div></div>').join('');
+  return rows.map(r=>'<div class="da-item" data-id="'+E(r.id)+'"><div class="da-top"><div><b>'+E(r.code)+'</b> - '+E(r.product_name)+'<small>'+E(r.article_type||'')+(r.vendor_name?' - '+E(r.vendor_name):'')+(r.job_no?' - '+E(r.job_no):'')+'</small><small>'+E(r.temp_name?'Temporary name: '+r.temp_name+' - ':'')+new Date(r.created_at).toLocaleDateString()+(r.is_custom?' - custom code':'')+'</small>'+(r.notes?'<small>Note: '+E(r.notes)+'</small>':'')+'</div><div style="text-align:right"><span class="pill">'+(r.status==='shopify_draft_created'?'In Shopify (draft)':'Rehlin only')+'</span><br>'+(r.status==='shopify_draft_created'?'':'<button type="button" class="btn small da-shop-btn" data-id="'+E(r.id)+'" style="margin-top:6px">Create in Shopify</button><br>')+'<button type="button" class="btn secondary small da-edit-btn" data-id="'+E(r.id)+'" style="margin-top:6px">Edit</button></div></div><div class="da-edit hidden"></div></div>').join('');
 }
 async function load(){
   if(!ready()){$('daList').innerHTML='<p class="muted">Sign in to the cloud workspace to see this list.</p>';return}
@@ -2352,6 +2381,78 @@ $('daScopes').addEventListener('click',async()=>{
     $('daScopeOut').innerHTML=need.map(n=>'<div>'+(sc.indexOf(n)>=0?'&#9989;':'&#10060;')+' '+E(n)+'</div>').join('')+'<p class="muted" style="margin-top:8px">All permissions currently granted: '+E(sc.join(', ')||'none')+'</p>';
   }catch(e){$('daScopeOut').innerHTML='<div class="notice error">'+E(nice(e))+'</div>'}
   btn.disabled=false;
+});
+
+$('daList').addEventListener('click',async e=>{
+  const b=e.target.closest('.da-shop-btn');if(!b)return;
+  const row=rows.find(x=>x.id===b.dataset.id);if(!row)return;
+  b.disabled=true;$('daMsg').textContent='Checking Shopify...';$('daMsg').className='notice';
+  try{
+    const d=await shopifyCall('product_preview',{code:row.code,name:row.product_name});
+    const pl=d.plan;
+    if(pl.conflicts&&pl.conflicts.length)throw new Error('Shopify already has '+pl.conflicts.slice(0,3).join(', '));
+    if(!pl.locationConfigured)throw new Error('Choose the Shopify stock location first (Shopify sync card below).');
+    if(!confirm('Create DRAFT in Shopify?\n\n'+pl.title+'\n'+pl.variants.map(v=>v.sku).join(', ')+'\nPrice '+pl.price+', stock 0.\nIt stays a draft until your Shopify person activates it.')){b.disabled=false;$('daMsg').textContent='';return}
+    const c=await shopifyCall('product_create',{code:row.code,name:row.product_name});
+    $('daMsg').textContent=c.linked?'Shopify draft created for '+row.code+'.':'Shopify draft created, but linking failed: '+(c.linkError||'')+'. Tell the owner.';
+    await load();
+  }catch(err){$('daMsg').textContent=nice(err);$('daMsg').className='notice error';b.disabled=false}
+});
+window.daPush=async function(){
+  if(!ready())return '';
+  const d=await shopifyCall('push_send',{});
+  if(!d.enabled)return '';
+  if(!d.sent&&!d.failed)return '';
+  return 'Shopify: '+d.message;
+};
+async function syncLoad(){
+  if(!ready())return;
+  const r=await client.from('rehlin_integration_settings').select('shopify_sync_enabled,shopify_location_id').eq('workspace_id',W()).maybeSingle();
+  const st=r.data||{};
+  $('daSyncState').textContent=st.shopify_sync_enabled?'ON':'OFF';
+  $('daSyncState').style.color=st.shopify_sync_enabled?'#245d39':'#8a2020';
+  const sel=$('daLoc');
+  if(st.shopify_location_id&&![...sel.options].some(o=>o.value===st.shopify_location_id)){sel.insertAdjacentHTML('beforeend','<option value="'+E(st.shopify_location_id)+'">'+E(st.shopify_location_id)+'</option>')}
+  if(st.shopify_location_id)sel.value=st.shopify_location_id;
+  const q=await client.from('rehlin_shopify_sync_queue').select('status,last_error,attempts').eq('workspace_id',W()).limit(1000);
+  const c={pending:0,sent:0,failed:0,cancelled:0};let err='';
+  (q.data||[]).forEach(x=>{c[x.status]=(c[x.status]||0)+1;if(x.status==='failed'&&x.last_error)err=x.last_error});
+  $('daQueue').innerHTML='Waiting: '+c.pending+' - Sent: '+c.sent+' - Failed: '+c.failed+(err?'<br>Last error: '+E(err):'');
+}
+const prevOpen=window.daOpen;
+window.daOpen=function(){prevOpen();syncLoad().catch(()=>{})};
+$('daLocLoad').addEventListener('click',async()=>{
+  $('daSyncMsg').textContent='Loading locations...';$('daSyncMsg').className='notice';
+  try{
+    const d=await shopifyCall('connection_test',{});
+    const cur=$('daLoc').value;
+    $('daLoc').innerHTML='<option value="">Choose location</option>'+(d.locations||[]).filter(l=>l.isActive!==false).map(l=>'<option value="'+E(l.id)+'">'+E(l.name)+'</option>').join('');
+    if(cur)$('daLoc').value=cur;
+    $('daSyncMsg').textContent='Choose your main stock location, then Save location.';
+  }catch(e){$('daSyncMsg').textContent=nice(e);$('daSyncMsg').className='notice error'}
+});
+$('daLocSave').addEventListener('click',async()=>{
+  const v=$('daLoc').value;if(!v)return $('daSyncMsg').textContent='Choose a location first.';
+  const r=await client.from('rehlin_integration_settings').update({shopify_location_id:v}).eq('workspace_id',W()).select('workspace_id');
+  if(r.error||!r.data||!r.data.length){$('daSyncMsg').textContent='Could not save (administrator access is needed).';$('daSyncMsg').className='notice error';return}
+  $('daSyncMsg').textContent='Location saved.';$('daSyncMsg').className='notice';syncLoad();
+});
+$('daSyncOn').addEventListener('click',async()=>{
+  if(!$('daLoc').value)return $('daSyncMsg').textContent='Save the Shopify location first.';
+  if(!confirm('Turn Shopify stock sync ON?\n\nFrom now on, every receiving and QC change for products linked to Shopify is sent to Shopify as a quantity change.\n\nOnly do this after Opening WIP is entered and tested.'))return;
+  const r=await client.from('rehlin_integration_settings').update({shopify_sync_enabled:true,shopify_location_id:$('daLoc').value}).eq('workspace_id',W()).select('workspace_id');
+  if(r.error||!r.data||!r.data.length){$('daSyncMsg').textContent='Could not change (administrator access is needed).';$('daSyncMsg').className='notice error';return}
+  $('daSyncMsg').textContent='Stock sync is now ON.';$('daSyncMsg').className='notice';syncLoad();
+});
+$('daSyncOff').addEventListener('click',async()=>{
+  const r=await client.from('rehlin_integration_settings').update({shopify_sync_enabled:false}).eq('workspace_id',W()).select('workspace_id');
+  if(r.error||!r.data||!r.data.length){$('daSyncMsg').textContent='Could not change (administrator access is needed).';$('daSyncMsg').className='notice error';return}
+  $('daSyncMsg').textContent='Stock sync is now OFF. Nothing more will be queued.';$('daSyncMsg').className='notice';syncLoad();
+});
+$('daPushNow').addEventListener('click',async()=>{
+  $('daSyncMsg').textContent='Sending...';$('daSyncMsg').className='notice';
+  try{const d=await shopifyCall('push_send',{});$('daSyncMsg').textContent=d.message;await syncLoad()}
+  catch(e){$('daSyncMsg').textContent=nice(e);$('daSyncMsg').className='notice error'}
 });
 $('daCheck').addEventListener('click',async()=>{
   if(!ready())return $('daSeries').innerHTML='<div class="notice error">Sign in to the cloud workspace first.</div>';
