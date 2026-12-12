@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#17372d"/>
+<title>REHLIN Opening WIP (test page)</title>
+<style>
+:root{--g:#17372d;--bg:#f3f6f3;--line:#dce6df;--muted:#68766f;--red:#a62f2f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#19231e;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:40px}
+header{background:var(--g);color:#fff;padding:16px}
+header h1{margin:0 0 2px;font-size:20px}
+header p{margin:0;color:#d1e0d7;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;border:0;border-radius:10px;padding:11px 6px;font:inherit;font-weight:700;background:#e5eee8;color:var(--g)}
+.tabs button.on{background:var(--g);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:18px}
+label{display:block;font-size:14px;font-weight:650;color:#40534a;margin:10px 0 4px}
+input,select{width:100%;padding:11px;border:1px solid #cbd8cf;border-radius:9px;font:inherit;background:#fff}
+.btn{border:0;border-radius:10px;background:var(--g);color:#fff;padding:12px 16px;font:inherit;font-weight:700;margin-top:14px;width:100%}
+.btn:disabled{opacity:.5}
+.note{padding:10px 12px;border-radius:10px;margin:10px 0;background:#e2f3e7;color:#245d39;font-size:14px;white-space:pre-line}
+.note.err{background:#f9e6e6;color:#8a2020}
+.note.warn{background:#fff6dd;color:#6b5200}
+.muted{color:var(--muted);font-size:14px}
+.row{border-top:1px solid var(--line);padding:10px 0}
+.row:first-child{border-top:0}
+.row b{display:block}
+.pill{display:inline-block;background:#e5eee8;color:var(--g);border-radius:99px;padding:2px 9px;font-size:13px;margin:2px 4px 0 0}
+.sz{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}
+.sz h3{margin:0 0 6px;font-size:16px}
+.q3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.q3 label{margin:0 0 3px;font-size:12px}
+.chk{display:flex;gap:16px;margin-top:6px}
+.chk label{display:flex;gap:6px;align-items:center;margin:0;font-weight:600}
+.chk input{width:auto}
+.hidden{display:none}
+</style>
+</head><body>
+<header><h1>Opening WIP &amp; Receiving</h1><p>TEST PAGE: temporary. Use names that start with TEST.</p></header>
+<main>
+<div id="status" class="note hidden"></div>
+<div id="app" class="hidden">
+<div class="tabs">
+<button data-tab="setup" class="on">Setup</button>
+<button data-tab="wip">Opening WIP</button>
+<button data-tab="recv">Receive</button>
+</div>
+
+<section id="tab-setup">
+<div class="card"><h2>Add article + sizes</h2>
+<p class="muted">One article = one Shopify product. Sizes are its variants.</p>
+<form id="fArticle">
+<label>Article code / SKU</label><input id="aSku" required placeholder="e.g. TEST-001"/>
+<label>Article name</label><input id="aName" required placeholder="e.g. TEST Lawn Suit"/>
+<label>Sizes (comma separated)</label><input id="aSizes" required placeholder="S, M, L, XL"/>
+<button class="btn" type="submit">Save article</button>
+</form><div id="mArticle"></div></div>
+
+<div class="card"><h2>Add sizes to an existing article</h2>
+<form id="fSizes">
+<label>Article</label><select id="sArticle" required></select>
+<label>New sizes (comma separated)</label><input id="sLabels" required placeholder="XXL"/>
+<button class="btn" type="submit">Add sizes</button>
+</form><div id="mSizes"></div></div>
+
+<div class="card"><h2>Add vendor</h2>
+<form id="fVendor">
+<label>Vendor name</label><input id="vName" required placeholder="e.g. TEST Vendor"/>
+<div class="chk"><label><input type="checkbox" id="vEmb"/> Embroidery</label><label><input type="checkbox" id="vTail"/> Tailoring</label></div>
+<button class="btn" type="submit">Save vendor</button>
+</form><div id="mVendor"></div></div>
+
+<div class="card"><h2>Articles</h2><div id="listArticles"></div></div>
+<div class="card"><h2>Vendors</h2><div id="listVendors"></div></div>
+</section>
+
+<section id="tab-wip" class="hidden">
+<div class="card"><h2>Enter opening WIP</h2>
+<p class="muted">Vendor, article, outstanding pieces and current total WIP value. No date and no sizes needed.</p>
+<form id="fWip">
+<label>Vendor</label><select id="wVendor" required></select>
+<label>Article</label><select id="wArticle" required></select>
+<label>Outstanding pieces (PCs)</label><input id="wPcs" type="number" inputmode="numeric" min="1" step="1" required/>
+<label>Current total WIP value (PKR)</label><input id="wValue" type="number" inputmode="decimal" min="0" step="0.01" required/>
+<button class="btn" type="submit">Save opening WIP</button>
+</form><div id="mWip"></div></div>
+<div class="card"><h2>Vendor outstanding</h2><div id="listWip"></div></div>
+</section>
+
+<section id="tab-recv" class="hidden">
+<div class="card"><h2>Receive from vendor</h2>
+<form id="fRecv">
+<label>Vendor</label><select id="rVendor" required></select>
+<label>Article</label><select id="rArticle" required></select>
+<div id="rInfo" class="muted"></div>
+<label>Date received</label><input id="rDate" type="date" required/>
+<div id="rSizes"></div>
+<label>Notes (optional)</label><input id="rNotes"/>
+<button class="btn" type="submit" id="rBtn">Save receipt</button>
+</form><div id="mRecv"></div></div>
+<div class="card"><h2>Sellable stock (Accepted only)</h2><div id="listStock"></div></div>
+</section>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const store={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
+let sb,ws,articles=[],sizes=[],vendors=[],wips=[],stock=[],rKey=null;
+
+function say(id,text,cls){const e=$(id);e.className='note'+(cls?' '+cls:'');e.textContent=text;e.classList.toggle('hidden',!text)}
+function newKey(){rKey=(crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)}
+function opts(list,label,sel){return '<option value="">'+esc(label)+'</option>'+list.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.t)+'</option>').join('')}
+function keepSel(el,html){const v=el.value;el.innerHTML=html;if([...el.options].some(o=>o.value===v))el.value=v}
+function parseSizes(t){const seen=new Set(),out=[];String(t).split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>{const k=x.toLowerCase();if(!seen.has(k)){seen.add(k);out.push(x)}});return out}
+function niceError(e){const m=(e&&e.message)||String(e);if(/duplicate key/i.test(m))return 'That already exists (same code/name/size).';if(/row-level security/i.test(m))return 'Your account does not have permission for this.';return m}
+
+async function init(){
+  const url=store.get('fj_url')||'https://nqfnpbtubfnijsqdijgm.supabase.co';
+  const key=store.get('fj_key')||'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5xZm5wYnR1YmZuaWpzcWRpamdtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1ODkxODYsImV4cCI6MjEwODE2NTE4Nn0.Fzk5Aa86s126p3C3M50KpvW2Chvp6DaApF4Sha7EGvI';
+  if(!key){say('status','Open the main REHLIN app first: Cloud Settings > save your settings and sign in. Then reopen this page.','warn');return}
+  sb=window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'rehlin-supabase-auth'}});
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){say('status','You are not signed in. Open the main REHLIN app, sign in under Cloud Settings, then reopen this page.','warn');return}
+  const {data:w,error}=await sb.from('rehlin_workspaces').select('id,name').limit(1);
+  if(error||!w||!w.length){say('status','Could not find your workspace. '+(error?error.message:'Your account may not be a member.'),'err');return}
+  ws=w[0].id;
+  $('app').classList.remove('hidden');
+  $('rDate').value=new Date().toISOString().slice(0,10);
+  newKey();
+  await loadAll();
+  const lv=store.get('wip_last_vendor'),la=store.get('wip_last_article');
+  if(lv&&[...$('rVendor').options].some(o=>o.value===lv))$('rVendor').value=lv;
+  if(la&&[...$('rArticle').options].some(o=>o.value===la))$('rArticle').value=la;
+  renderRecvForm();
+}
+
+async function loadAll(){
+  const q=t=>sb.from(t).select('*').eq('workspace_id',ws);
+  const [a,s,v,w,st]=await Promise.all([
+    q('rehlin_articles').order('sku'),
+    q('rehlin_article_sizes').order('sort_order').order('created_at'),
+    q('rehlin_vendors').order('name'),
+    q('rehlin_opening_wip').order('created_at'),
+    q('rehlin_finished_stock')
+  ]);
+  const bad=[a,s,v,w,st].find(r=>r.error);
+  if(bad){say('status','Could not load data: '+bad.error.message,'err');return}
+  say('status','');
+  articles=a.data;sizes=s.data;vendors=v.data;wips=w.data;stock=st.data;
+  render();
+}
+
+function render(){
+  const aOpts=opts(articles.map(x=>({id:x.id,t:x.sku+' - '+x.name})),'Select article');
+  const vOpts=opts(vendors.map(x=>({id:x.id,t:x.name})),'Select vendor');
+  keepSel($('sArticle'),aOpts);keepSel($('wArticle'),aOpts);keepSel($('wVendor'),vOpts);
+  keepSel($('rVendor'),vOpts);
+  fillRecvArticles();
+  $('listArticles').innerHTML=articles.length?articles.map(a=>'<div class="row"><b>'+esc(a.sku)+' - '+esc(a.name)+'</b>'+sizes.filter(s=>s.article_id===a.id).map(s=>'<span class="pill">'+esc(s.size_label)+'</span>').join('')+'</div>').join(''):'<p class="muted">No articles yet.</p>';
+  $('listVendors').innerHTML=vendors.length?vendors.map(v=>'<div class="row"><b>'+esc(v.name)+'</b><span class="muted">'+esc((v.work_types||[]).join(', ')||'no work type set')+'</span></div>').join(''):'<p class="muted">No vendors yet.</p>';
+  const an=id=>{const a=articles.find(x=>x.id===id);return a?a.sku+' - '+a.name:'?'},vn=id=>{const v=vendors.find(x=>x.id===id);return v?v.name:'?'};
+  $('listWip').innerHTML=wips.length?wips.map(w=>'<div class="row"><b>'+esc(vn(w.vendor_id))+' / '+esc(an(w.article_id))+'</b><span class="muted">Opening: '+w.opening_pcs+' pcs, PKR '+money(w.opening_value)+'</span><br/>Outstanding now: <b style="display:inline">'+w.remaining_pcs+' pcs, PKR '+money(w.remaining_value)+'</b></div>').join(''):'<p class="muted">No opening WIP entered yet.</p>';
+  const sn=id=>{const s=sizes.find(x=>x.id===id);return s?s.size_label:'?'};
+  const withQty=stock.filter(s=>s.sellable_qty>0);
+  $('listStock').innerHTML=withQty.length?withQty.map(s=>'<div class="row"><b>'+esc(an(s.article_id))+'</b>Size '+esc(sn(s.size_id))+': '+s.sellable_qty+' pcs</div>').join(''):'<p class="muted">No sellable stock yet.</p>';
+}
+
+function fillRecvArticles(){
+  const v=$('rVendor').value;
+  const ids=new Set(wips.filter(w=>w.vendor_id===v&&w.remaining_pcs>0).map(w=>w.article_id));
+  keepSel($('rArticle'),opts(articles.filter(a=>ids.has(a.id)).map(x=>({id:x.id,t:x.sku+' - '+x.name})),v?'Select article':'Select vendor first'));
+}
+
+function renderRecvForm(){
+  const v=$('rVendor').value,a=$('rArticle').value;
+  const w=wips.find(x=>x.vendor_id===v&&x.article_id===a);
+  $('rInfo').textContent=w?('Outstanding with this vendor: '+w.remaining_pcs+' pcs, PKR '+money(w.remaining_value)):'';
+  $('rSizes').innerHTML=a?sizes.filter(s=>s.article_id===a).map(s=>'<div class="sz" data-size="'+esc(s.id)+'"><h3>Size '+esc(s.size_label)+'</h3><div class="q3"><div><label>Accepted</label><input type="number" inputmode="numeric" min="0" step="1" class="qa"/></div><div><label>Rework</label><input type="number" inputmode="numeric" min="0" step="1" class="qr"/></div><div><label>Defective</label><input type="number" inputmode="numeric" min="0" step="1" class="qd"/></div></div></div>').join(''):'';
+}
+
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  ['setup','wip','recv'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));
+}));
+
+$('fArticle').addEventListener('submit',async e=>{
+  e.preventDefault();const btn=e.submitter;btn.disabled=true;
+  try{
+    const labels=parseSizes($('aSizes').value);
+    if(!labels.length)throw new Error('Enter at least one size.');
+    const {data:art,error}=await sb.from('rehlin_articles').insert({workspace_id:ws,sku:$('aSku').value.trim(),name:$('aName').value.trim()}).select('id').single();
+    if(error)throw error;
+    const {error:e2}=await sb.from('rehlin_article_sizes').insert(labels.map((l,i)=>({workspace_id:ws,article_id:art.id,size_label:l,sort_order:i})));
+    if(e2)throw new Error('Article saved, but sizes failed: '+niceError(e2)+' Use "Add sizes to an existing article".');
+    $('fArticle').reset();say('mArticle','Saved article with '+labels.length+' size(s).');await loadAll();
+  }catch(err){say('mArticle',niceError(err),'err');await loadAll()}
+  btn.disabled=false;
+});
+
+$('fSizes').addEventListener('submit',async e=>{
+  e.preventDefault();const btn=e.submitter;btn.disabled=true;
+  try{
+    const aid=$('sArticle').value;const labels=parseSizes($('sLabels').value);
+    if(!aid||!labels.length)throw new Error('Choose an article and enter sizes.');
+    const start=sizes.filter(s=>s.article_id===aid).length;
+    const {error}=await sb.from('rehlin_article_sizes').insert(labels.map((l,i)=>({workspace_id:ws,article_id:aid,size_label:l,sort_order:start+i})));
+    if(error)throw error;
+    $('sLabels').value='';say('mSizes','Sizes added.');await loadAll();
+  }catch(err){say('mSizes',niceError(err),'err')}
+  btn.disabled=false;
+});
+
+$('fVendor').addEventListener('submit',async e=>{
+  e.preventDefault();const btn=e.submitter;btn.disabled=true;
+  try{
+    const wt=[];if($('vEmb').checked)wt.push('embroidery');if($('vTail').checked)wt.push('tailoring');
+    const {error}=await sb.from('rehlin_vendors').insert({workspace_id:ws,name:$('vName').value.trim(),work_types:wt});
+    if(error)throw error;
+    $('fVendor').reset();say('mVendor','Vendor saved.');await loadAll();
+  }catch(err){say('mVendor',niceError(err),'err')}
+  btn.disabled=false;
+});
+
+$('fWip').addEventListener('submit',async e=>{
+  e.preventDefault();const btn=e.submitter;btn.disabled=true;
+  try{
+    const pcs=parseInt($('wPcs').value,10),val=Math.round(parseFloat($('wValue').value)*100)/100;
+    if(!(pcs>0)||!(val>=0))throw new Error('Enter pieces above 0 and a value of 0 or more.');
+    const {error}=await sb.from('rehlin_opening_wip').insert({workspace_id:ws,vendor_id:$('wVendor').value,article_id:$('wArticle').value,opening_pcs:pcs,opening_value:val,remaining_pcs:pcs,remaining_value:val});
+    if(error)throw error;
+    $('wPcs').value='';$('wValue').value='';say('mWip','Opening WIP saved.');await loadAll();
+  }catch(err){say('mWip',/duplicate key/i.test(err.message||'')?'Opening WIP already exists for this vendor and article. It cannot be entered twice.':niceError(err),'err')}
+  btn.disabled=false;
+});
+
+$('rVendor').addEventListener('change',()=>{store.set('wip_last_vendor',$('rVendor').value);fillRecvArticles();newKey();renderRecvForm()});
+$('rArticle').addEventListener('change',()=>{store.set('wip_last_article',$('rArticle').value);newKey();renderRecvForm()});
+
+$('fRecv').addEventListener('submit',async e=>{
+  e.preventDefault();const btn=$('rBtn');btn.disabled=true;say('mRecv','');
+  try{
+    const lines=[];
+    document.querySelectorAll('#rSizes .sz').forEach(box=>{
+      const n=c=>parseInt(box.querySelector(c).value,10)||0;
+      const a=n('.qa'),r=n('.qr'),d=n('.qd');
+      if(a+r+d>0)lines.push({size_id:box.dataset.size,accepted:a,rework:r,defective:d});
+    });
+    if(!lines.length)throw new Error('Enter at least one quantity.');
+    const {data,error}=await sb.rpc('rehlin_record_receiving',{p_workspace:ws,p_vendor:$('rVendor').value,p_article:$('rArticle').value,p_received_on:$('rDate').value,p_lines:lines,p_idempotency_key:rKey,p_notes:$('rNotes').value.trim()||null});
+    if(error)throw error;
+    if(data.duplicate){say('mRecv','This receipt was already recorded. Nothing was changed.','warn')}
+    else{say('mRecv','Receipt saved.\nAccepted '+data.accepted_pcs+', Rework '+data.rework_pcs+' (stays with vendor), Defective '+data.defective_pcs+'.\nVendor WIP reduced by '+data.wip_pcs_reduced+' pcs and PKR '+money(data.wip_value_taken)+'.\nStill outstanding: '+data.remaining_pcs+' pcs, PKR '+money(data.remaining_value)+'.')}
+    newKey();await loadAll();fillRecvArticles();renderRecvForm();
+  }catch(err){say('mRecv',niceError(err),'err')}
+  btn.disabled=false;
+});
+
+init().catch(e=>say('status','Something went wrong: '+(e.message||e),'err'));
+</script>
+</body></html>
