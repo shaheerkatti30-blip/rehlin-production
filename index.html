@@ -1610,12 +1610,17 @@ try{let saved=localStorage.getItem('rehlin_stage1_data');if(saved)data=merge(JSO
 render();['receiveDate','bulkReceiveDate','txnDate','expenseDate'].forEach(id=>{if($(id))$(id).value=today()});
 let u=localStorage.getItem('fj_url')||'https://nqfnpbtubfnijsqdijgm.supabase.co',k=localStorage.getItem('fj_key')||'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5xZm5wYnR1YmZuaWpzcWRpamdtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1ODkxODYsImV4cCI6MjEwODE2NTE4Nn0.Fzk5Aa86s126p3C3M50KpvW2Chvp6DaApF4Sha7EGvI';
 $('supUrl').value=u;$('supKey').value=k;$('loginUrl').value=u;$('loginKey').value=k;
-// Always require an explicit login choice on page load. Supabase may retain the
-// previous admin session, but do not silently restore it or open the workspace.
-// The admin must explicitly submit the Admin Login form; staff use the separate
-// Staff Login form. This prevents a saved admin session bypassing the login screen.
 try{if(u&&k)setupClient();}catch(e){loginError('Cloud connection needs attention: '+e.message)}
 showLogin();
+// Stay signed in: if this device still holds a valid session, open the workspace directly.
+// Signing out (Sign out button) removes the session, so the login screen returns.
+if(client){(async()=>{try{
+ const g=await client.auth.getSession();const ss=g&&g.data&&g.data.session;
+ if(!ss||!ss.user)return;
+ user=ss.user;mode='cloud';
+ await loadCloud();await loadAccess();showWorkspace();
+ status('Signed in as '+(ACCESS&&!ACCESS.isAdmin&&ACCESS.name?ACCESS.name:(user.email||'user')));
+}catch(e){user=null;mode='local';ACCESS=null;showLogin()}})()}
 })();;
 
 // Confirmation approval for production records. The existing supplier challan preview remains unchanged.
