@@ -5,7 +5,7 @@ window.addEventListener('error',function(e){show((e.message||'Error')+' ('+Strin
 window.addEventListener('unhandledrejection',function(e){show('Promise: '+(e.reason&&e.reason.message||e.reason))})})();</script>
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" name="viewport"/><meta content="#17372d" name="theme-color"/>
 <title>REHLIN Production</title>
-<meta content="2026-12-13-r122" name="rehlin-build"/><link rel="apple-touch-icon" href="apple-touch-icon.png"/><link rel="icon" type="image/png" href="icon-512.png"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-title" content="REHLIN APP"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/><meta http-equiv="Pragma" content="no-cache"/><meta http-equiv="Expires" content="0"/>
+<meta content="2026-12-13-r123" name="rehlin-build"/><link rel="apple-touch-icon" href="apple-touch-icon.png"/><link rel="icon" type="image/png" href="icon-512.png"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-title" content="REHLIN APP"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/><meta http-equiv="Pragma" content="no-cache"/><meta http-equiv="Expires" content="0"/>
 <style>
 :root{--g:#17372d;--g2:#285443;--bg:#f3f6f3;--line:#dce6df;--muted:#68766f;--red:#a62f2f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#19231e;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:var(--g);color:white;padding:19px}header h1{font-size:23px;margin:0 0 4px}header p{margin:0;color:#d1e0d7}.shell{display:flex;min-height:calc(100vh - 82px)}aside{width:230px;background:#fff;border-right:1px solid var(--line);padding:14px;flex-shrink:0}.brand{font-weight:800;margin:4px 8px 16px;color:var(--g)}.nav{display:flex;flex-direction:column;gap:6px}.nav button{border:0;background:transparent;text-align:left;padding:12px;border-radius:11px;font:inherit;color:#254338;cursor:pointer}.nav button.active,.nav button:hover{background:#e5eee8;font-weight:700}.nav-group{border-bottom:1px solid var(--line);padding:0 0 10px;margin-bottom:6px}.nav-group-title{font-size:11px;letter-spacing:.09em;font-weight:800;color:#738078;padding:10px 12px 5px}.nav-group button{width:100%;font-size:14px}.main{padding:18px;width:100%;max-width:1250px;margin:0 auto;min-width:0}.topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px;position:sticky;top:0;z-index:8;background:var(--bg);padding:7px 0;isolation:isolate}#detail{scroll-margin-top:90px;scroll-behavior:smooth} .nav button{flex-shrink:0} @media(min-width:701px){aside{position:sticky;top:0;height:100vh;overflow-y:auto;overscroll-behavior:contain}}.menu-btn{display:none;border:0;background:var(--g);color:white;border-radius:9px;padding:9px 12px;font-size:20px}.status{background:#e2f3e7;color:#245d39;padding:12px 14px;border-radius:12px;margin-bottom:16px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}.card h2{font-size:20px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.full{grid-column:1/-1}label{font-size:14px;font-weight:650;color:#40534a}input,select{width:100%;padding:11px;border:1px solid #cbd8cf;border-radius:9px;background:white;font:inherit;color:#17231c}input:focus,select:focus{outline:2px solid #94b9a2;border-color:#507a62}.btn{border:0;border-radius:10px;background:var(--g);color:white;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer}.btn.secondary{background:#e5eee8;color:var(--g)}.btn.danger{background:#f9e6e6;color:#8a2020}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.muted{color:var(--muted)}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e7ede9;vertical-align:top}th{font-size:13px;color:#526259;background:#f7f9f7}td{font-size:14px}.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:12px}.hidden{display:none!important}.notice{margin-top:9px;color:var(--muted);font-size:14px}.error{color:var(--red)}.challan-line-grid{display:grid;grid-template-columns:1fr 1.2fr 1fr 1.2fr .7fr 24px;gap:8px;align-items:end}.challan-line-grid .unitLabel{display:block;padding:10px 2px;color:var(--g);font-weight:700}.challan-line-grid .iconbtn{height:38px}.line{border:1px solid var(--line);padding:12px;border-radius:12px;margin:12px 0;background:#fbfcfb}.linehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.pill{display:inline-block;background:#e8f1eb;color:#2c5b41;padding:3px 8px;border-radius:20px;font-size:12px}.hambackdrop{display:none}
@@ -282,7 +282,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:1
 <div class="nav-group"><div class="nav-group-title">VENDORS &amp; COSTING</div><button data-page="vendors">👷 Vendor Details</button><button data-page="costing">🧮 Costing &amp; Evaluation</button></div>
 <div class="nav-group"><div class="nav-group-title">FINANCE &amp; REPORTS</div><button data-page="accounts">🏦 Cash &amp; Bank</button><button data-page="payments">↔ Payments &amp; Receipts</button><button data-page="pettycash">💵 Petty Cash</button><button data-page="expenses">🧾 Expenses</button><button data-page="expensecats">🗂 Expense Categories</button><button data-page="expensereport">📊 Monthly Expense Reports</button><button data-page="pnl">📈 Profit &amp; Loss</button><button data-page="balances">📑 Payables &amp; Receivables</button><button data-page="partyledgers">📒 Party Ledgers</button><button data-page="finledger">📚 Financial Ledger</button></div>
 <div class="nav-group"><div class="nav-group-title">SETUP</div><button data-page="masters">⚙ Suppliers &amp; Fabrics</button><button data-page="vendorstages">🛠 Vendors &amp; Stages</button><button data-page="wipreceiving">📥 Opening WIP &amp; Receiving</button></div>
-<div class="nav-group"><div class="nav-group-title">SYSTEM</div><button data-page="staffmgmt">👥 Staff Management</button><button data-page="settings">☁ Cloud Settings</button></div></nav><div style="padding:0 12px 6px"><button type="button" class="btn secondary" id="refreshApp" style="width:100%">🔄 Refresh app (get latest)</button></div><p class="notice">Version 2026-12-13-r122 · verify financial balances before operational use</p></aside>
+<div class="nav-group"><div class="nav-group-title">SYSTEM</div><button data-page="staffmgmt">👥 Staff Management</button><button data-page="settings">☁ Cloud Settings</button></div></nav><div style="padding:0 12px 6px"><button type="button" class="btn secondary" id="refreshApp" style="width:100%">🔄 Refresh app (get latest)</button></div><p class="notice">Version 2026-12-13-r123 · verify financial balances before operational use</p></aside>
 <main class="main"><div class="topbar"><button class="menu-btn" id="menuBtn">☰</button><div><strong id="pageTitle">Challan Entry</strong><div class="muted" id="pageSub">Fabric purchase</div></div><button class="btn secondary small" id="topSignOut" type="button" style="margin-left:auto;white-space:nowrap">Sign out</button></div><div class="status" id="status">Ready · changes save locally</div>
 <section class="page" id="page-home">
 <div class="card"><div class="home-welcome"><div><h2 style="margin:0 0 4px">Daily workspace</h2><p class="muted" style="margin:0">Your quick entries, pending work and recent selections in one place.</p></div><span class="pill">iPhone-first</span></div>
@@ -4485,6 +4485,162 @@ strong,b{font-weight:600}
  }
  window.renderInventory=function(){try{init();build()}catch(e){console.error('fabric inv',e)}};
  try{window.renderInventory()}catch(e){}
+})();
+</script>
+<style id="r123css">
+#page-list>.card>*:not(#cl2):not(#detail){display:none!important}
+#page-invoice>.card:not(#invoiceEditor):not(#inv2card){display:none!important}
+#page-consumption>.card:not(:first-child):not(#cs2card){display:none!important}
+#page-consumption>.card:first-child{display:none}
+#page-consumption>.card:first-child.ct-open{display:block;position:fixed;left:10px;right:10px;top:8vh;max-height:84vh;overflow:auto;z-index:12000;box-shadow:0 18px 55px #0005;margin:0}
+#page-consumption>.card:first-child>h2,#page-consumption>.card:first-child>p.muted,#page-consumption>.card:first-child>#consumptionSummary{display:none}
+#ctBack{display:none;position:fixed;inset:0;background:rgba(12,24,17,.48);z-index:11999}#ctBack.on{display:block}
+.r3{font-size:13px;color:#1d2f26}
+.r3 h2{font-size:16px;margin:0 0 8px}
+.r3 .t-row{display:grid;gap:6px;margin-bottom:8px}.r3 .t-row.c3{grid-template-columns:repeat(3,1fr)}.r3 .t-row.c2{grid-template-columns:1fr 1fr}
+.r3 .t-row>div{background:#fff;border:1px solid #e0e8e3;border-radius:12px;padding:8px 9px;min-width:0}
+.r3 .t-row small{display:block;font-size:10.5px;color:#6b7a71}.r3 .t-row b{display:block;font-size:14px;font-weight:600;margin-top:2px;white-space:nowrap}
+.r3 .t-row em{display:block;font-style:normal;font-size:11.5px;background:#e3f3e8;color:#14532d;border-radius:8px;padding:2px 6px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r3 .t-row .warn b{color:#8a4b00}.r3 .t-row .warn{background:#fff7e3;border-color:#f0d9a0}
+.r3 .bar{display:grid;gap:8px;margin:8px 0}
+.r3 .bar input[type=search],.r3 .bar input[type=date],.r3 .bar select{width:100%;min-height:42px;font-size:16px;border:1px solid #d5e0d9;border-radius:12px;padding:0 12px;background:#fff;box-sizing:border-box}
+.r3 .chips{display:flex;gap:6px;flex-wrap:wrap}
+.r3 .chips button{border:1px solid #d5e0d9;background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;color:#2f4439;min-height:0}
+.r3 .chips button.on{background:#17372d;color:#fff;border-color:#17372d}
+.r3 details.mf{margin:0}.r3 details.mf>summary{font-size:12px;color:#53665b;cursor:pointer;padding:3px 0}
+.r3 .mf-in{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.r3 .mf-in label{font-size:11px;color:#6b7a71;display:block;margin-bottom:2px}.r3 .mf-in .full{grid-column:1/-1}
+.r3 .cd{background:#fff;border:1px solid #e0e8e3;border-radius:16px;padding:12px 13px;margin-bottom:8px;cursor:pointer}
+.r3 .cd.pend{border-left:4px solid #e0a82e}
+.r3 .cd-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.r3 .cd-h b.t{font-size:15px;font-weight:600;display:block}.r3 .cd-sub{font-size:11.5px;color:#6b7a71;margin-top:2px}
+.r3 .cd-r{text-align:right;white-space:nowrap;font-size:15px;font-weight:600}.r3 .cd-r small{display:block;font-size:10.5px;font-weight:400;color:#6b7a71}
+.r3 .pill{display:inline-block;font-size:11px;border-radius:999px;padding:3px 9px;background:#e3f3e8;color:#14532d;font-weight:600}
+.r3 .pill.a{background:#fdecc8;color:#6b4a00}.r3 .pill.r{background:#fde2e2;color:#8a1f1f}.r3 .pill.g{background:#e8edf0;color:#41554a}
+.r3 .fch{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.r3 .fch span{font-size:11px;background:#f0f4f1;border-radius:8px;padding:3px 8px;color:#41554a}.r3 .fch span.g{background:#dff2e5;color:#14532d}.r3 .fch span.a{background:#fdecc8;color:#6b4a00}.r3 .fch span.b{background:#e0ecf8;color:#1d4a7a}
+.r3 .prog{display:flex;height:7px;border-radius:5px;overflow:hidden;background:#e9eeeb;margin:9px 0 2px}.r3 .prog i{display:block;height:100%}
+.r3 .cd-f{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:11.5px;color:#6b7a71}
+.r3 .btn2{border:0;background:#17372d;color:#fff;border-radius:10px;padding:8px 14px;font-size:13px;min-height:36px}.r3 .btn2.s{background:#eaf0ec;color:#17372d}
+.r3 .acts{display:flex;gap:6px}
+.r3 .ev{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #edf1ee}.r3 .ev .l b{font-size:12.5px;font-weight:600;display:block}.r3 .ev .l span{font-size:11px;color:#6b7a71}.r3 .ev .r{text-align:right;white-space:nowrap;font-size:12.5px;font-weight:600}
+.r3 details.w>summary{font-size:12px;color:#53665b;cursor:pointer;padding:6px 0 2px}
+.r3 .hd{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#68776d;margin:12px 2px 6px}
+.r3 .age{font-size:10.5px}
+</style>
+<script>
+(function(){
+ const E=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const F=v=>fmtQty(v),M=v=>'PKR '+money(v),U=u=>u==='yd'?'yd':'m';
+ const dS=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(d||''));return m?m[3]+'-'+m[2]+'-'+m[1].slice(2):String(d||'—')};
+ const fq=l=>F(l.qty)+' '+U(l.unit);
+ const sum=(a,f)=>a.reduce((n,x)=>n+(f(x)||0),0);
+ const tile=(t,m,y,v,cls)=>'<div class="'+(cls||'')+'"><small>'+t+'</small><b>'+F(m)+' m</b><b>'+F(y)+' yd</b>'+(v==null?'':'<em>'+M(v)+'</em>')+'</div>';
+ const chipRow=(id,items,cur)=>'<div class="chips" id="'+id+'">'+items.map(([k,l])=>'<button type="button" data-k="'+k+'"'+(k===cur?' class="on"':'')+'>'+l+'</button>').join('')+'</div>';
+ const bind=(host,id,fn)=>{const el=host.querySelector('#'+id);if(el)el.onclick=e=>{const b=e.target.closest('button');if(!b)return;fn(b.dataset.k)}};
+ const cval=c=>Number(c.totalAmount)||sum(c.lines||[],l=>Number(l.amount)||(Number(l.qty)||0)*(Number(l.rate)||0));
+ const qtyM=(arr)=>{let m=0,y=0;arr.forEach(l=>{if(l.unit==='yd')y+=Number(l.qty)||0;else m+=Number(l.qty)||0});return{m,y}};
+ const ident=l=>{try{return fabricIdentity(l)}catch(e){return l.color||l.printName||''}};
+ /* ---------- Challan list ---------- */
+ const L={q:'',inv:'all',use:'all',sort:'entered-desc',from:'',to:''};
+ function cstate(c){const ss=(c.lines||[]).map(l=>lineConsumption(c,l)),used=ss.some(x=>x.allocated>0),done=ss.length>0&&ss.every(x=>x.complete);return{ss,key:done?'complete':used?'partial':'unissued',allocated:sum(ss,x=>x.allocated),qty:sum(ss,x=>x.qty)}}
+ function buildList(){
+  const card=document.querySelector('#page-list>.card');if(!card)return;
+  let host=document.getElementById('cl2');
+  if(!host){host=document.createElement('div');host.id='cl2';host.className='r3';card.insertBefore(host,card.firstChild)}
+  const all=data.challans||[],pend=all.filter(c=>!c.invoiceNo);
+  let arr=all.filter(c=>{const t=[c.number,c.invoiceNo,c.supplierName,...(c.lines||[]).flatMap(l=>[l.fabricName,l.color,l.printName,l.fabricType,l.unit])].join(' ').toLowerCase();return t.includes(L.q)&&(!L.from||c.challanDate>=L.from)&&(!L.to||c.challanDate<=L.to)&&(L.inv==='all'||(L.inv==='pend')===!c.invoiceNo)&&(L.use==='all'||cstate(c).key===L.use)});
+  const s=L.sort;arr.sort((a,b)=>s==='date-desc'?String(b.challanDate).localeCompare(a.challanDate):s==='date-asc'?String(a.challanDate).localeCompare(b.challanDate):s==='number-asc'?String(a.number).localeCompare(b.number,undefined,{numeric:true}):s==='supplier-asc'?String(a.supplierName).localeCompare(b.supplierName):String(b.enteredAt||'').localeCompare(String(a.enteredAt||'')));
+  const tq=qtyM(all.flatMap(c=>c.lines||[]));
+  const keep=document.activeElement&&document.activeElement.id==='clQ';
+  host.innerHTML='<h2>Challan list</h2><div class="t-row c3">'+'<div><small>Challans</small><b>'+all.length+'</b><em>'+F(tq.m)+' m · '+F(tq.y)+' yd</em></div>'+'<div class="'+(pend.length?'warn':'')+'"><small>Invoice pending</small><b>'+pend.length+'</b><em style="'+(pend.length?'background:#fdecc8;color:#6b4a00':'')+'">'+(pend.length?'needs invoice':'all done')+'</em></div>'+'<div><small>Invoiced value</small><b style="font-size:12.5px">'+M(sum(all.filter(c=>c.invoiceNo),cval))+'</b></div></div>'
+   +'<div class="bar"><input id="clQ" type="search" placeholder="Search challan, supplier, fabric, colour" value="'+E(L.q)+'"/>'
+   +chipRow('clI',[['all','All'],['pend','Invoice pending'],['done','Invoice entered']],L.inv)
+   +chipRow('clU',[['all','Any use'],['unissued','Not issued'],['partial','Partly used'],['complete','Fully used']],L.use)
+   +'<details class="mf"><summary>More filters &amp; sort</summary><div class="mf-in"><div class="full"><label>Sort by</label><select id="clS"><option value="entered-desc">Recently entered</option><option value="date-desc">Challan date: newest</option><option value="date-asc">Challan date: oldest</option><option value="number-asc">Challan number</option><option value="supplier-asc">Supplier</option></select></div><div><label>From date</label><input id="clF" type="date" value="'+L.from+'"/></div><div><label>To date</label><input id="clT" type="date" value="'+L.to+'"/></div></div></details></div>'
+   +(arr.map(c=>{const st=cstate(c),pc=st.qty?Math.min(100,st.allocated/st.qty*100):0;
+     return '<div class="cd '+(c.invoiceNo?'':'pend')+'" data-id="'+E(c.id)+'"><div class="cd-h"><div style="min-width:0"><b class="t">'+E(c.supplierName)+'</b><div class="cd-sub">Challan '+E(c.number)+' · '+E(dS(c.challanDate))+(c.invoiceNo?' · Inv '+E(c.invoiceNo):'')+'</div></div><div class="cd-r">'+(c.invoiceNo?M(cval(c)):'<span class="pill a">Invoice pending</span>')+'</div></div>'
+     +'<div class="fch">'+(c.lines||[]).map(l=>'<span>'+E(l.fabricName)+' · '+E(ident(l))+' · '+fq(l)+'</span>').join('')+'</div>'
+     +'<div class="prog"><i style="width:'+pc+'%;background:#4caf7a"></i></div><div class="cd-f"><span>'+(st.key==='complete'?'Fully used':st.key==='partial'?F(st.allocated)+' of '+F(st.qty)+' used':'Not issued yet')+'</span><button type="button" class="btn2 s" data-open="'+E(c.id)+'">Open / Edit</button></div></div>'}).join('')||'<p class="muted">'+(all.length?'No challans match.':'No challans recorded yet.')+'</p>');
+  host.querySelector('#clS').value=L.sort;
+  const q=host.querySelector('#clQ');q.oninput=e=>{L.q=q.value.trim().toLowerCase();buildList()};if(keep){q.focus();q.setSelectionRange(q.value.length,q.value.length)}
+  bind(host,'clI',k=>{L.inv=k;buildList()});bind(host,'clU',k=>{L.use=k;buildList()});
+  host.querySelector('#clS').onchange=e=>{L.sort=e.target.value;buildList()};host.querySelector('#clF').onchange=e=>{L.from=e.target.value;buildList()};host.querySelector('#clT').onchange=e=>{L.to=e.target.value;buildList()};
+  host.querySelectorAll('.cd').forEach(el=>el.onclick=()=>{showDetail(el.dataset.id);const d=document.getElementById('detail');if(d&&d.scrollIntoView)d.scrollIntoView({behavior:'smooth',block:'start'})});
+ }
+ window.renderList=function(){try{buildList()}catch(e){console.error('challan list',e)}};
+ /* ---------- Supplier invoices ---------- */
+ const I={q:'',sup:'all',pay:'all'};
+ const daysSince=d=>{const t=Date.parse(String(d||'').slice(0,10));return isNaN(t)?0:Math.max(0,Math.floor((Date.now()-t)/86400000))};
+ function buildInv(){
+  const page=document.getElementById('page-invoice');if(!page)return;
+  let card=document.getElementById('inv2card');
+  if(!card){card=document.createElement('div');card.className='card';card.id='inv2card';const ed=document.getElementById('invoiceEditor');page.insertBefore(card,ed)}
+  const all=data.challans||[],pend=all.filter(c=>!c.invoiceNo).sort((a,b)=>String(a.challanDate).localeCompare(String(b.challanDate)));
+  const saved=all.filter(c=>c.invoiceNo),mon=today().slice(0,7),thisM=saved.filter(c=>String(c.invoiceDate||'').startsWith(mon));
+  const pq=qtyM(pend.flatMap(c=>c.lines||[]));
+  const payOf=c=>{const tot=Number(c.totalAmount)||0,paid=paidForInvoice('supplier_payment',c.id);return{tot,paid,st:paid<=0.005?'unpaid':paid>=tot-0.005?'paid':'part'}};
+  const sups=[...new Set(saved.map(c=>c.supplierName||''))].sort();
+  const keep=document.activeElement&&document.activeElement.id==='ivQ';
+  let list=saved.filter(c=>(I.sup==='all'||c.supplierName===I.sup)&&(I.pay==='all'||payOf(c).st===I.pay)&&[c.invoiceNo,c.supplierName,c.number].join(' ').toLowerCase().includes(I.q)).sort((a,b)=>String(b.invoiceDate||'').localeCompare(String(a.invoiceDate||'')));
+  card.className='card r3';
+  card.innerHTML='<h2>Supplier invoices</h2><div class="t-row c3"><div class="'+(pend.length?'warn':'')+'"><small>Need an invoice</small><b>'+pend.length+'</b><em style="'+(pend.length?'background:#fdecc8;color:#6b4a00':'')+'">'+(pend.length?'waiting':'all done')+'</em></div><div><small>Pending fabric</small><b style="font-size:12.5px">'+F(pq.m)+' m</b><b style="font-size:12.5px">'+F(pq.y)+' yd</b></div><div><small>Saved this month</small><b>'+thisM.length+'</b><em>'+M(sum(thisM,c=>Number(c.totalAmount)||0))+'</em></div></div>'
+   +'<div class="hd">Waiting for invoice · '+pend.length+'</div>'
+   +(pend.map(c=>{const d=daysSince(c.challanDate||c.enteredAt);return '<div class="cd pend" data-p="'+E(c.id)+'"><div class="cd-h"><div style="min-width:0"><b class="t">'+E(c.supplierName)+'</b><div class="cd-sub">Challan '+E(c.number)+' · '+E(dS(c.challanDate))+'</div></div><div class="cd-r"><span class="pill a">'+(d>0?d+' day'+(d>1?'s':'')+' waiting':'Today')+'</span></div></div><div class="fch">'+(c.lines||[]).map(l=>'<span>'+E(l.fabricName)+' · '+E(ident(l))+' · '+fq(l)+'</span>').join('')+'</div><div class="cd-f"><span>Tap to enter invoice</span><button type="button" class="btn2" data-p="'+E(c.id)+'">Enter invoice</button></div></div>'}).join('')||'<p class="muted">No challans are waiting for an invoice.</p>')
+   +'<div class="hd">Saved invoices · '+list.length+'</div><div class="bar"><input id="ivQ" type="search" placeholder="Search invoice no., supplier, challan" value="'+E(I.q)+'"/>'
+   +chipRow('ivP',[['all','All'],['unpaid','Unpaid'],['part','Part paid'],['paid','Paid']],I.pay)
+   +(sups.length>1?chipRow('ivS',[['all','All suppliers'],...sups.map(s=>[E(s),E(s)])],I.sup):'')+'</div>'
+   +(list.map(c=>{const p=payOf(c);return '<div class="cd" data-s="'+E(c.id)+'"><div class="cd-h"><div style="min-width:0"><b class="t">Invoice '+E(c.invoiceNo)+'</b><div class="cd-sub">'+E(c.supplierName)+' · '+E(dS(c.invoiceDate))+' · Challan '+E(c.number)+'</div></div><div class="cd-r">'+M(p.tot)+'<small><span class="pill '+(p.st==='paid'?'':p.st==='part'?'a':'r')+'">'+(p.st==='paid'?'Paid':p.st==='part'?'Part paid · '+M(p.tot-p.paid)+' due':'Unpaid')+'</span></small></div></div><div class="fch">'+(c.lines||[]).map(l=>'<span>'+E(l.fabricName)+' · '+E(ident(l))+' · '+fq(l)+'</span>').join('')+'</div><div class="cd-f"><span>Tap to view</span><div class="acts"><button type="button" class="btn2 s" data-e="'+E(c.id)+'">Edit</button><button type="button" class="btn2" data-v="'+E(c.id)+'">View / PDF</button></div></div></div>'}).join('')||'<p class="muted">'+(saved.length?'No invoices match.':'No supplier invoices saved yet.')+'</p>');
+  const q=card.querySelector('#ivQ');q.oninput=()=>{I.q=q.value.trim().toLowerCase();buildInv()};if(keep){q.focus();q.setSelectionRange(q.value.length,q.value.length)}
+  bind(card,'ivP',k=>{I.pay=k;buildInv()});bind(card,'ivS',k=>{I.sup=k.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");buildInv()});
+  card.querySelectorAll('.cd[data-p]').forEach(el=>el.onclick=e=>{openInvoiceEditor(el.dataset.p)});
+  card.querySelectorAll('.cd[data-s]').forEach(el=>el.onclick=e=>{if(e.target.closest('button'))return;showLedgerInvoice('supplier',el.dataset.s)});
+  card.querySelectorAll('button[data-e]').forEach(b=>b.onclick=e=>{e.stopPropagation();openInvoiceEditor(b.dataset.e,true)});
+  card.querySelectorAll('button[data-v]').forEach(b=>b.onclick=e=>{e.stopPropagation();showLedgerInvoice('supplier',b.dataset.v)});
+ }
+ window.renderPendingInvoices=function(){try{buildInv()}catch(e){console.error('invoices',e)}};
+ const oie=window.openInvoiceEditor;
+ if(typeof oie==='function')window.openInvoiceEditor=function(){const r=oie.apply(this,arguments);setTimeout(()=>{const ed=document.getElementById('invoiceEditor');if(ed&&!ed.classList.contains('hidden')&&ed.scrollIntoView)ed.scrollIntoView({behavior:'smooth',block:'start'})},50);return r};
+ /* ---------- Challan consumption ---------- */
+ const C={q:'',f:'stock'};
+ const oldCons=window.renderChallanConsumption;
+ function openMove(key){
+  const card=document.querySelector('#page-consumption>.card:first-child'),back=document.getElementById('ctBack');if(!card)return;
+  const sel=document.getElementById('transferLine');
+  if(key&&sel){sel.value=key;sel.dispatchEvent(new Event('change',{bubbles:true}))}
+  if(!document.getElementById('ctClose')){const b=document.createElement('button');b.type='button';b.id='ctClose';b.className='btn secondary';b.textContent='Close';b.style.marginBottom='8px';b.onclick=closeMove;const h=document.createElement('h2');h.id='ctTitle';h.textContent='Move fabric';h.style.cssText='display:block!important;font-size:16px;margin:0 0 8px';card.insertBefore(b,card.firstChild);card.insertBefore(h,card.firstChild)}
+  card.classList.add('ct-open');back.classList.add('on');try{updateTransferAvailability()}catch(e){}
+ }
+ function closeMove(){const card=document.querySelector('#page-consumption>.card:first-child');if(card)card.classList.remove('ct-open');const b=document.getElementById('ctBack');if(b)b.classList.remove('on')}
+ function buildCons(){
+  const page=document.getElementById('page-consumption');if(!page)return;
+  if(!document.getElementById('ctBack')){const b=document.createElement('div');b.id='ctBack';b.onclick=closeMove;document.body.appendChild(b);const f=document.getElementById('fabricTransferForm');if(f)f.addEventListener('submit',()=>setTimeout(()=>{const m=document.getElementById('transferMsg');if(m&&!/error/.test(m.className)&&!document.querySelector('.ask-overlay,[role=dialog]:not(#ctBack)'))closeMove()},900))}
+  let card=document.getElementById('cs2card');
+  if(!card){card=document.createElement('div');card.className='card r3';card.id='cs2card';page.insertBefore(card,page.children[1]||null)}
+  const lines=[];(data.challans||[]).forEach(c=>(c.lines||[]).forEach(l=>{const avail=locationBalance(c,l,CHALLAN_LOCATION),inh=locationBalance(c,l,'In-house'),proc=getLineAllocated(c.id,l.id),rate=lineRate(c,l);let oth=0;const locs=lineLocations(c,l).filter(x=>x!==CHALLAN_LOCATION&&x!=='In-house'&&x!=='In-process');locs.forEach(x=>oth+=locationBalance(c,l,x));lines.push({c,l,avail,inh,proc,oth,rate,qty:Number(l.qty)||0,locs})}));
+  const T={avail:{m:0,y:0,v:0},inh:{m:0,y:0,v:0},proc:{m:0,y:0,v:0},rec:{m:0,y:0,v:0}};
+  lines.forEach(x=>{const k=x.l.unit==='yd'?'y':'m';T.avail[k]+=x.avail;T.avail.v+=x.avail*x.rate;T.inh[k]+=x.inh+x.oth;T.inh.v+=(x.inh+x.oth)*x.rate;T.proc[k]+=x.proc;T.proc.v+=x.proc*x.rate;T.rec[k]+=x.qty;T.rec.v+=x.qty*x.rate});
+  let arr=lines.filter(x=>[x.c.number,x.c.supplierName,x.l.fabricName,ident(x.l)].join(' ').toLowerCase().includes(C.q)).filter(x=>C.f==='all'?true:C.f==='inh'?(x.inh+x.oth)>0.000001:C.f==='avail'?x.avail>0.000001:(x.avail+x.inh+x.oth)>0.000001);
+  arr.sort((a,b)=>String(b.c.challanDate||'').localeCompare(String(a.c.challanDate||''))||String(a.l.fabricName).localeCompare(b.l.fabricName));
+  const keep=document.activeElement&&document.activeElement.id==='csQ';
+  const xfers=(data.fabricTransfers||[]).slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  card.innerHTML='<h2>Challan consumption &amp; fabric transfers</h2><div class="t-row c2">'+tile('Available in challan',T.avail.m,T.avail.y,T.avail.v)+tile('In-house / other',T.inh.m,T.inh.y,T.inh.v)+tile('With job cards',T.proc.m,T.proc.y,T.proc.v)+tile('Total received',T.rec.m,T.rec.y,T.rec.v)+'</div>'
+   +'<button type="button" class="btn2" id="csMove" style="width:100%;margin-bottom:8px">⇄ Move fabric</button>'
+   +'<div class="bar"><input id="csQ" type="search" placeholder="Search challan, supplier, fabric, colour" value="'+E(C.q)+'"/>'+chipRow('csF',[['stock','With stock'],['avail','In challan'],['inh','In-house'],['all','All']],C.f)+'</div>'
+   +(arr.map(x=>{const u=U(x.l.unit),pc=n=>x.qty?Math.max(0,Math.min(100,n/x.qty*100)):0,key=x.c.id+'|'+x.l.id;
+     const jobs=(data.jobs||[]).flatMap(j=>(j.materials||[]).filter(m=>m.challanId===x.c.id&&m.lineId===x.l.id).map(m=>({d:String(j.createdAt||'').slice(0,10),t:'Issued to '+(j.vendorName||'vendor'),s:(j.jobNo||'')+(j.articleCode?' · '+j.articleCode:''),q:Number(m.qty)||0,k:'out'})));
+     const tr=xfers.filter(t=>t.challanId===x.c.id&&t.lineId===x.l.id).map(t=>({d:String(t.date||'').slice(0,10),t:'Moved '+t.fromLocation+' → '+t.toLocation,s:t.note||'',q:Number(t.qty)||0,k:'mv'}));
+     const ev=[{d:String(x.c.challanDate||'').slice(0,10),t:'Received from '+(x.c.supplierName||'supplier'),s:'Challan '+x.c.number,q:x.qty,k:'in'},...jobs,...tr].sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+     const locLines=[['In challan',x.avail],['In-house',x.inh],...x.locs.map(n=>[n,locationBalance(x.c,x.l,n)]),['With job cards',x.proc]].filter(a=>a[1]>0.000001);
+     return '<div class="cd" style="cursor:default"><div class="cd-h"><div style="min-width:0"><b class="t">'+E(x.l.fabricName)+'</b><div class="cd-sub">'+E(ident(x.l))+' · '+(u==='m'?'Meters':'Yards')+'</div><div class="cd-sub">Challan '+E(x.c.number)+' · '+E(x.c.supplierName)+' · '+E(dS(x.c.challanDate))+'</div></div><div class="cd-r">'+F(x.avail)+' '+u+'<small>in challan</small></div></div>'
+     +'<div class="prog"><i style="width:'+pc(x.avail)+'%;background:#4caf7a"></i><i style="width:'+pc(x.inh+x.oth)+'%;background:#4a8fd4"></i><i style="width:'+pc(x.proc)+'%;background:#f0b44a"></i></div>'
+     +'<div class="fch"><span>Received '+F(x.qty)+' '+u+'</span>'+(x.inh>0.000001?'<span class="b">In-house '+F(x.inh)+'</span>':'')+(x.oth>0.000001?'<span class="b">Other places '+F(x.oth)+'</span>':'')+(x.proc>0.000001?'<span class="a">With job cards '+F(x.proc)+'</span>':'')+'<span class="g">'+M(x.avail*x.rate)+'</span></div>'
+     +'<details class="w"><summary>Where is it?</summary>'+(locLines.length?locLines.map(a=>'<div class="ev"><div class="l"><b>'+E(a[0])+'</b></div><div class="r">'+F(a[1])+' '+u+'</div></div>').join(''):'<div class="ev"><div class="l"><span>Nothing left</span></div></div>')+'<div class="hd" style="margin-top:8px">History</div>'+ev.map(e=>'<div class="ev"><div class="l"><b>'+E(e.t)+'</b><span>'+E(dS(e.d))+(e.s?' · '+E(e.s):'')+'</span></div><div class="r" style="color:'+(e.k==='in'?'#14532d':e.k==='out'?'#8a4b00':'inherit')+'">'+(e.k==='in'?'+':e.k==='out'?'−':'')+F(e.q)+' '+u+'</div></div>').join('')+'</details>'
+     +'<div class="cd-f"><span></span><button type="button" class="btn2 s" data-m="'+E(key)+'">Move this fabric</button></div></div>'}).join('')||'<p class="muted">'+(lines.length?'No fabric matches.':'No challan fabric available yet.')+'</p>')
+   +'<details class="w"><summary>All transfers · '+xfers.length+'</summary>'+(xfers.map(t=>{const c=(data.challans||[]).find(z=>z.id===t.challanId),l=c&&(c.lines||[]).find(z=>z.id===t.lineId);return '<div class="ev"><div class="l"><b>'+E((l?l.fabricName:t.fabricName)||'')+' · '+E(l?ident(l):(t.color||''))+'</b><span>'+E(dS(t.date))+' · Challan '+E((c&&c.number)||t.challanNo||'—')+' · '+E(t.fromLocation)+' → '+E(t.toLocation)+(t.note?' · '+E(t.note):'')+'</span></div><div class="r">'+F(t.qty)+' '+U(t.unit)+'</div></div>'}).join('')||'<p class="muted">No transfers yet.</p>')+'</details>';
+  const q=card.querySelector('#csQ');q.oninput=()=>{C.q=q.value.trim().toLowerCase();buildCons()};if(keep){q.focus();q.setSelectionRange(q.value.length,q.value.length)}
+  bind(card,'csF',k=>{C.f=k;buildCons()});card.querySelector('#csMove').onclick=()=>openMove('');card.querySelectorAll('button[data-m]').forEach(b=>b.onclick=()=>openMove(b.dataset.m));
+ }
+ window.renderChallanConsumption=function(){try{if(typeof oldCons==='function')oldCons();}catch(e){console.error('old consumption',e)}try{buildCons()}catch(e){console.error('consumption',e)}};
+ try{window.renderList();window.renderPendingInvoices();window.renderChallanConsumption()}catch(e){}
 })();
 </script>
 </body></html>
