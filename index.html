@@ -5,7 +5,7 @@ window.addEventListener('error',function(e){show((e.message||'Error')+' ('+Strin
 window.addEventListener('unhandledrejection',function(e){show('Promise: '+(e.reason&&e.reason.message||e.reason))})})();</script>
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" name="viewport"/><meta content="#17372d" name="theme-color"/>
 <title>REHLIN Production</title>
-<meta content="2026-12-13-r160" name="rehlin-build"/><link rel="apple-touch-icon" href="apple-touch-icon.png"/><link rel="icon" type="image/png" href="icon-512.png"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-title" content="REHLIN APP"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/><meta http-equiv="Pragma" content="no-cache"/><meta http-equiv="Expires" content="0"/>
+<meta content="2026-12-13-r162" name="rehlin-build"/><link rel="apple-touch-icon" href="apple-touch-icon.png"/><link rel="icon" type="image/png" href="icon-512.png"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-title" content="REHLIN APP"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/><meta http-equiv="Pragma" content="no-cache"/><meta http-equiv="Expires" content="0"/>
 <style>
 :root{--g:#17372d;--g2:#285443;--bg:#f3f6f3;--line:#dce6df;--muted:#68766f;--red:#a62f2f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#19231e;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:var(--g);color:white;padding:19px}header h1{font-size:23px;margin:0 0 4px}header p{margin:0;color:#d1e0d7}.shell{display:flex;min-height:calc(100vh - 82px)}aside{width:230px;background:#fff;border-right:1px solid var(--line);padding:14px;flex-shrink:0}.brand{font-weight:800;margin:4px 8px 16px;color:var(--g)}.nav{display:flex;flex-direction:column;gap:6px}.nav button{border:0;background:transparent;text-align:left;padding:12px;border-radius:11px;font:inherit;color:#254338;cursor:pointer}.nav button.active,.nav button:hover{background:#e5eee8;font-weight:700}.nav-group{border-bottom:1px solid var(--line);padding:0 0 10px;margin-bottom:6px}.nav-group-title{font-size:11px;letter-spacing:.09em;font-weight:800;color:#738078;padding:10px 12px 5px}.nav-group button{width:100%;font-size:14px}.main{padding:18px;width:100%;max-width:1250px;margin:0 auto;min-width:0}.topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px;position:sticky;top:0;z-index:8;background:var(--bg);padding:7px 0;isolation:isolate}#detail{scroll-margin-top:90px;scroll-behavior:smooth} .nav button{flex-shrink:0} @media(min-width:701px){aside{position:sticky;top:0;height:100vh;overflow-y:auto;overscroll-behavior:contain}}.menu-btn{display:none;border:0;background:var(--g);color:white;border-radius:9px;padding:9px 12px;font-size:20px}.status{background:#e2f3e7;color:#245d39;padding:12px 14px;border-radius:12px;margin-bottom:16px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}.card h2{font-size:20px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.full{grid-column:1/-1}label{font-size:14px;font-weight:650;color:#40534a}input,select{width:100%;padding:11px;border:1px solid #cbd8cf;border-radius:9px;background:white;font:inherit;color:#17231c}input:focus,select:focus{outline:2px solid #94b9a2;border-color:#507a62}.btn{border:0;border-radius:10px;background:var(--g);color:white;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer}.btn.secondary{background:#e5eee8;color:var(--g)}.btn.danger{background:#f9e6e6;color:#8a2020}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.muted{color:var(--muted)}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e7ede9;vertical-align:top}th{font-size:13px;color:#526259;background:#f7f9f7}td{font-size:14px}.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:12px}.hidden{display:none!important}.notice{margin-top:9px;color:var(--muted);font-size:14px}.error{color:var(--red)}.challan-line-grid{display:grid;grid-template-columns:1fr 1.2fr 1fr 1.2fr .7fr 24px;gap:8px;align-items:end}.challan-line-grid .unitLabel{display:block;padding:10px 2px;color:var(--g);font-weight:700}.challan-line-grid .iconbtn{height:38px}.line{border:1px solid var(--line);padding:12px;border-radius:12px;margin:12px 0;background:#fbfcfb}.linehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.pill{display:inline-block;background:#e8f1eb;color:#2c5b41;padding:3px 8px;border-radius:20px;font-size:12px}.hambackdrop{display:none}
@@ -282,7 +282,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:1
 <div class="nav-group"><div class="nav-group-title">VENDORS &amp; COSTING</div><button data-page="vendors">👷 Vendor Details</button><button data-page="costing">🧮 Costing &amp; Evaluation</button></div>
 <div class="nav-group"><div class="nav-group-title">FINANCE &amp; REPORTS</div><button data-page="accounts">🏦 Cash &amp; Bank</button><button data-page="payments">↔ Payments &amp; Receipts</button><button data-page="pettycash">💵 Petty Cash</button><button data-page="expenses">🧾 Expenses</button><button data-page="expensecats">🗂 Expense Categories</button><button data-page="expensereport">📊 Monthly Expense Reports</button><button data-page="pnl">📈 Profit &amp; Loss</button><button data-page="balances">📑 Payables &amp; Receivables</button><button data-page="partyledgers">📒 Party Ledgers</button><button data-page="finledger">📚 Financial Ledger</button></div>
 <div class="nav-group"><div class="nav-group-title">SETUP</div><button data-page="masters">⚙ Suppliers &amp; Fabrics</button><button data-page="vendorstages">🛠 Vendors &amp; Stages</button><button data-page="wipreceiving">📥 Opening WIP &amp; Receiving</button></div>
-<div class="nav-group"><div class="nav-group-title">SYSTEM</div><button data-page="staffmgmt">👥 Staff Management</button><button data-page="settings">☁ Cloud Settings</button></div></nav><div style="padding:0 12px 6px"><button type="button" class="btn secondary" id="refreshApp" style="width:100%">🔄 Refresh app (get latest)</button></div><p class="notice">Version 2026-12-13-r160 · verify financial balances before operational use</p></aside>
+<div class="nav-group"><div class="nav-group-title">SYSTEM</div><button data-page="staffmgmt">👥 Staff Management</button><button data-page="settings">☁ Cloud Settings</button></div></nav><div style="padding:0 12px 6px"><button type="button" class="btn secondary" id="refreshApp" style="width:100%">🔄 Refresh app (get latest)</button></div><p class="notice">Version 2026-12-13-r162 · verify financial balances before operational use</p></aside>
 <main class="main"><div class="topbar"><button class="menu-btn" id="menuBtn">☰</button><div><strong id="pageTitle">Challan Entry</strong><div class="muted" id="pageSub">Fabric purchase</div></div><button class="btn secondary small" id="topSignOut" type="button" style="margin-left:auto;white-space:nowrap">Sign out</button></div><div class="status" id="status">Ready · changes save locally</div>
 <section class="page" id="page-home">
 <div class="card"><div class="home-welcome"><div><h2 style="margin:0 0 4px">Daily workspace</h2><p class="muted" style="margin:0">Your quick entries, pending work and recent selections in one place.</p></div><span class="pill">iPhone-first</span></div>
@@ -4994,6 +4994,60 @@ function challanLineBreakdown(c,l){
  window.renderBalances=function(){try{build()}catch(e){console.error('balances',e)}};
  try{build()}catch(e){}
  const og=window.go;if(typeof og==='function'&&!og.__r156){window.go=function(pg){const r=og.apply(this,arguments);try{if(pg==='balances')window.renderBalances();if(pg==='vendorinvoices')window.renderVendorInvoices()}catch(e){}return r};window.go.__r156=1}
+})();
+</script>
+<style id="r161css">
+#partyLedgerOverlay #partyLedgerSummary,#partyLedgerOverlay .party-ledger-table-wrap,#partyLedgerOverlay .ledger-hint{display:none!important}
+#partyLedgerOverlay .invoice-doc-head{align-items:flex-start;gap:10px}
+#partyLedgerOverlay #closePartyLedger{min-height:36px;padding:6px 12px;font-size:13px;flex:0 0 auto}
+#plv2{font-size:13px;color:#1d2f26}
+#plv2 .t-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 10px}
+#plv2 .t-row>div{background:#fff;border:1px solid #e0e8e3;border-radius:12px;padding:8px 9px;min-width:0;display:flex;flex-direction:column}
+#plv2 .t-row small{font-size:10.5px;color:#6b7a71}
+#plv2 .t-row b{font-size:13.5px;font-weight:600;margin-top:2px;white-space:nowrap}
+#plv2 .t-row em{font-style:normal;font-size:11px;border-radius:8px;padding:2px 6px;margin-top:auto;align-self:flex-start;background:#e3f3e8;color:#14532d}
+#plv2 .t-row .bal{background:#fff7e3;border-color:#f0d9a0}#plv2 .t-row .bal em{background:#fdecc8;color:#6b4a00}
+#plv2 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+#plv2 .chips button{border:1px solid #d5e0d9;background:#fff;border-radius:999px;padding:5px 12px;font-size:12px;color:#2f4439;min-height:0}
+#plv2 .chips button.on{background:#17372d;color:#fff;border-color:#17372d}
+#plv2 .en{background:#fff;border:1px solid #e0e8e3;border-radius:14px;padding:10px 12px;margin-bottom:8px}
+#plv2 .en-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+#plv2 .en-h b{font-size:14px;font-weight:600;display:block}
+#plv2 .en-d{font-size:11.5px;color:#6b7a71;margin-top:2px}
+#plv2 .en-a{text-align:right;white-space:nowrap;font-weight:600;font-size:14px}
+#plv2 .en-a.up{color:#8a1f1f}#plv2 .en-a.dn{color:#14532d}
+#plv2 .en-a small{display:block;font-weight:400;font-size:10.5px;color:#6b7a71;margin-top:2px}
+#plv2 .tag{display:inline-block;font-size:10.5px;border-radius:999px;padding:2px 8px;font-weight:600;margin-bottom:4px;background:#eaf0ec;color:#2f4439}
+#plv2 .tag.inv{background:#fdecc8;color:#6b4a00}#plv2 .tag.pay{background:#e3f3e8;color:#14532d}#plv2 .tag.ret{background:#e0ecf8;color:#1d4a7a}
+#plv2 .en-n{font-size:11.5px;color:#53665b;margin-top:6px;border-top:1px solid #edf1ee;padding-top:6px}
+</style>
+<script>
+(function(){
+ const E=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const M=v=>'PKR '+money(v);const eps=0.005;
+ let flt='all';
+ const kindOf=x=>/^invoice|^sales bill/i.test(x.ref)?'inv':/^return/i.test(x.ref)?'ret':/^claim/i.test(x.ref)?'ret':'pay';
+ const tagText=(x,k,buyer)=>k==='inv'?(buyer?'Sale bill':'Invoice'):/^claim/i.test(x.ref)?'Claim':k==='ret'?'Return':buyer?'Received':'Payment';
+ const dS=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(d||''));return m?m[3]+'-'+m[2]+'-'+m[1].slice(2):'Date not recorded'};
+ function paint(){
+  const p=window.activePartyLedger;const dlg=document.querySelector('#partyLedgerOverlay .party-ledger-dialog');if(!p||!dlg)return;
+  let host=document.getElementById('plv2');
+  if(!host){host=document.createElement('div');host.id='plv2';dlg.insertBefore(host,dlg.querySelector('.preview-actions'))}
+  const buyer=p.type==='buyer';const sb=document.getElementById('partyLedgerSub');if(sb)sb.textContent=p.partyType+' · newest first';
+  let run=0;const list=p.entries.map(x=>{run+=x.debit-x.credit;return Object.assign({},x,{run,k:kindOf(x)})});
+  const net=p.net,balWord=Math.abs(net)<=eps?'Settled':buyer?(net>0?'Receivable':'Payable'):(net>0?'Payable':'Receivable');
+  const shown=list.filter(x=>flt==='all'||(flt==='inv'&&x.k==='inv')||(flt==='pay'&&x.k!=='inv')).slice().reverse();
+  host.innerHTML='<div class="t-row"><div><small>'+(buyer?'Sales billed':'Billed')+'</small><b>'+money(p.debitTotal)+'</b></div>'
+   +'<div><small>'+(buyer?'Received':'Paid & credits')+'</small><b>'+money(p.creditTotal)+'</b></div>'
+   +'<div class="bal"><small>Balance</small><b>'+money(Math.abs(net))+'</b><em>'+balWord+'</em></div></div>'
+   +'<div class="chips" id="plF">'+[['all','All'],['inv',buyer?'Sale bills':'Invoices'],['pay',buyer?'Received':'Payments & returns']].map(a=>'<button type="button" data-k="'+a[0]+'"'+(a[0]===flt?' class="on"':'')+'>'+a[1]+'</button>').join('')+'</div>'
+   +(shown.map(x=>{const up=x.debit>0;const amt=up?x.debit:x.credit;
+     return '<div class="en"><div class="en-h"><div style="min-width:0"><span class="tag '+x.k+'">'+tagText(x,x.k,buyer)+'</span><b>'+E(String(x.ref).replace(/^Payment [^ ·]+/,'Payment'))+'</b><div class="en-d">'+E(dS(x.date))+'</div></div><div class="en-a '+(up?'up':'dn')+'">'+(up?'+ ':'− ')+money(amt)+'<small>Balance '+money(Math.abs(x.run))+(x.run<-eps?(buyer?' payable':' receivable'):'')+'</small></div></div>'
+     +(x.description||x.note?'<div class="en-n">'+E(x.description||'')+(x.note?'<br>'+E(x.note):'')+'</div>':'')+'</div>'}).join('')||'<p class="muted">No transactions recorded.</p>');
+  host.querySelector('#plF').onclick=e=>{const b=e.target.closest('button');if(!b)return;flt=b.dataset.k;paint()};
+ }
+ const o=window.openPartyLedger;
+ if(typeof o==='function')window.openPartyLedger=function(){flt='all';const r=o.apply(this,arguments);try{paint()}catch(e){console.error('ledger v2',e)}const ov=document.getElementById('partyLedgerOverlay');if(ov)ov.scrollTop=0;return r};
 })();
 </script>
 </body></html>
